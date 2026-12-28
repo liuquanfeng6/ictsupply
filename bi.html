@@ -47,14 +47,14 @@ footer{padding:16px 24px;font-size:12px;color:#6b7a87;max-width:1280px;margin:0 
 </main>
 <footer>口径：WAPE=Σ|实际−预测|/Σ实际（A类回测留出期，销量加权）；安全库存 SS=Z·σ·√L（理论值，无库存快照）；
 观察层占比=观察+待淘汰层模拟采购额/合计；节省率=切最优合格报价可节省/模拟采购额（模拟测算）；
-期望行程按拣货行数加权，基线为随机库位仿真；波次为3000波仿真，无SKU维度。
+期望行程按近52周出货量加权，基线为随机库位仿真；波次为3000波仿真，无SKU维度。
 数据包由 build_bi.py 从三项目 output CSV 构建。</footer>
 <script>
 let DATA = null;
 const S = {ind:"hardtech", proj:"planning", f:{}, q:"", sort:-1, dir:1, page:0};
 const PAGE = 20;
 const fmt = n => n==null||isNaN(n) ? "—" : Math.round(n).toLocaleString("zh-CN");
-const money = n => n==null||isNaN(n) ? "—" : "£"+fmt(n);
+const money = n => n==null||isNaN(n) ? "—" : "$"+fmt(n);
 const pct = (a,b) => b ? (100*a/b).toFixed(1)+"%" : "—";
 const sum = (rows,i) => rows.reduce((s,r)=>s+(r[i]||0),0);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -169,21 +169,21 @@ function renderLogistics(){
   const wb=waves.length?sum(waves,2)/waves.length:0, wo=waves.length?sum(waves,3)/waves.length:0;
   kpiCards([
     ["SKU数（筛选后）",fmt(rows.length)],
-    ["拣货行数（件）",fmt(units)],
+    ["近52周出货量（件）",fmt(units)],
     ["期望行程·随机基线（仿真）",base.toFixed(2)],
     ["期望行程·ABC库位",opt.toFixed(2)],
     ["行程降幅（筛选后重算）",base?(100*(1-opt/base)).toFixed(1)+"%":"—"],
-    ["A近区拣货行占比（筛选内）",pct(sum(rows.filter(r=>r[19]==="A近区"),16),units)],
+    ["A近区出货占比（筛选内）",pct(sum(rows.filter(r=>r[19]==="A近区"),16),units)],
     ["波次距离降幅（3000波仿真·仅随行业）",wb?(100*(1-wo/wb)).toFixed(1)+"%":"—"],
   ]);
-  const zones=["A近区","B中区","C远区"].map(z=>[z+"拣货行",sum(rows.filter(r=>r[19]===z),16),
+  const zones=["A近区","B中区","C远区"].map(z=>[z+"出货量",sum(rows.filter(r=>r[19]===z),16),
     pct(sum(rows.filter(r=>r[19]===z),16),units)+" · "+fmt(rows.filter(r=>r[19]===z).length)+" SKU"]);
   document.getElementById("charts").innerHTML =
-    bars("库区拣货行结构（筛选后重算）",zones)+
-    bars("期望行程对比（拣货行加权）",[["随机基线",base,base.toFixed(2)],["ABC库位",opt,opt.toFixed(2)]])+
+    bars("库区出货量结构（筛选后重算）",zones)+
+    bars("期望行程对比（出货量加权）",[["随机基线",base,base.toFixed(2)],["ABC库位",opt,opt.toFixed(2)]])+
     bars("波次平均距离（仿真）",[["基线",wb,wb.toFixed(1)],["优化",wo,wo.toFixed(1)]]);
   renderTable("库位明细",[["SKU",1],["品类族",2],["ABC",3],["库区",19],
-    ["拣货行数",16,fmt],["基线距离",17,v=>v==null?"—":v.toFixed(1)],
+    ["近52周出货量",16,fmt],["基线距离",17,v=>v==null?"—":v.toFixed(1)],
     ["优化距离",18,v=>v==null?"—":v.toFixed(1)]],rows);
 }
 function renderFilters(){
