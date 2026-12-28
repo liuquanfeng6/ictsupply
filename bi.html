@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>供应链三项目 BI 看板 · ICT电子制造版</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1c2733}
+*{box-sizing:border-box}body{margin:0;overflow-x:clip;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1c2733}
 header{background:#173a5e;color:#fff;padding:18px 24px}header h1{margin:0;font-size:22px}
 header p{margin:6px 0 0;font-size:13px;opacity:.85}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid #dde3e8;position:sticky;top:0;z-index:5}
@@ -12,11 +12,14 @@ header p{margin:6px 0 0;font-size:13px;opacity:.85}
 .tabs button.on{background:#173a5e;color:#fff}
 main{padding:18px 24px;max-width:1280px;margin:0 auto}
 .note{background:#fff7e6;border:1px solid #e8cf9a;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-bottom:14px}
 .kpi{background:#fff;border:1px solid #dde3e8;border-radius:10px;padding:14px}
 .kpi .v{font-size:24px;font-weight:700;color:#173a5e}.kpi .t{font-size:13px;color:#52616e;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:14px}
-.card{background:#fff;border:1px solid #dde3e8;border-radius:10px;padding:14px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:10px;padding:14px;overflow-x:auto;min-width:0}
+#tbl{overflow-x:auto;max-width:100%}
+#filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.bar select,.bar input{max-width:100%}
 .card h3{margin:0 0 10px;font-size:15px}
 .brow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
 .brow .lb{width:110px;flex:none;text-align:right;color:#52616e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -29,7 +32,7 @@ th{cursor:pointer;background:#f0f3f6;user-select:none}
 .pager{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px}
 .pager button{padding:5px 12px;border:1px solid #c4ced6;background:#fff;border-radius:6px;cursor:pointer}
 footer{padding:16px 24px;font-size:12px;color:#6b7a87;max-width:1280px;margin:0 auto}
-@media(max-width:640px){main{padding:12px}.brow .lb{width:76px}.brow .vl{width:86px}}
+@media(max-width:640px){main{padding:12px}header{padding:14px}.bar{padding:10px 12px;gap:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{min-width:0;padding:11px 12px}.kpi .v{font-size:20px;overflow-wrap:anywhere}.grid{grid-template-columns:minmax(0,1fr)}.brow .lb{width:64px}.brow .vl{width:auto;min-width:72px;text-align:right}.bar label{display:flex;flex-wrap:wrap;gap:4px;align-items:center}footer{padding:14px 12px}table{white-space:normal;font-size:12px}th,td{padding:6px 5px;overflow-wrap:anywhere}}
 </style></head><body>
 <header><h1>供应链三项目 BI 看板 · ICT电子制造版</h1>
 <p>计划 / 采购 / 物流 · ICT电子制造版 · 所有 KPI 由底层明细在浏览器内实时重算　<a href="index.html" style="color:#fff;font-weight:700">← 返回全流程演示</a></p></header>
